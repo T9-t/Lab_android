@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">Recipes</string>
+    <string name="back_button">Back</string>
+
+    <string name="saved_recipes_title">Мои закладки</string>
+    <string name="default_recipe_title">Рецепт</string>
+    <string name="only_saved_desc">Только закладки</string>
+    <string name="sort_filter_desc">Фильтры и сортировка</string>
+    <string name="add_to_bookmarks_desc">Добавить в закладки</string>
+
+    <string name="sort_random">Случайные</string>
+    <string name="sort_popularity">По популярности</string>
+    <string name="sort_time">По времени приготовления</string>
+    <string name="sort_healthiness">По полезности</string>
+    <string name="sort_calories">По калорийности</string>
+
+    <string name="retry_button">Повторить</string>
+    <string name="load_more_button">Показать ещё</string>
+    <string name="empty_bookmarks">В закладках пока пусто</string>
+    <string name="empty_recipes">Рецепты не найдены</string>
+    <string name="recipe_short_info">%1$d мин • %2$d порц.</string>
+
+    <string name="recipe_details_info">Время приготовления: %1$d мин  |  Порций: %2$d</string>
+    <string name="section_summary">Описание</string>
+    <string name="section_ingredients">Ингредиенты</string>
+    <string name="section_instructions">Инструкция</string>
+</resources>
