@@ -33,7 +33,10 @@ data class Recipe(
     val savedInstructionsText: String = "",
 
     @Transient
-    val isSaved: Boolean = false
+    val isSaved: Boolean = false,
+
+    @Transient
+    val displayOrder: Long = 0L
 ) {
     constructor(
         id: Int,
@@ -45,7 +48,8 @@ data class Recipe(
         instructions: String?,
         savedIngredientsText: String,
         savedInstructionsText: String,
-        isSaved: Boolean
+        isSaved: Boolean,
+        displayOrder: Long
     ) : this(
         id = id,
         title = title,
@@ -58,7 +62,8 @@ data class Recipe(
         analyzedInstructions = emptyList(),
         savedIngredientsText = savedIngredientsText,
         savedInstructionsText = savedInstructionsText,
-        isSaved = isSaved
+        isSaved = isSaved,
+        displayOrder = displayOrder
     )
 
     val cleanSummary: String
@@ -83,15 +88,18 @@ data class Recipe(
                 ?: instructions?.takeIf { it.isNotBlank() }
                 ?: "Инструкция отсутствует"
         }
+
     fun prepareForBookmark(): Recipe = copy(
         savedIngredientsText = formattedIngredients,
         savedInstructionsText = formattedInstructions,
         isSaved = true
     )
-    fun prepareForCache(isAlreadySaved: Boolean): Recipe = copy(
+
+    fun prepareForCache(isAlreadySaved: Boolean, order: Long): Recipe = copy(
         savedIngredientsText = formattedIngredients,
         savedInstructionsText = formattedInstructions,
-        isSaved = isAlreadySaved
+        isSaved = isAlreadySaved,
+        displayOrder = order
     )
 }
 

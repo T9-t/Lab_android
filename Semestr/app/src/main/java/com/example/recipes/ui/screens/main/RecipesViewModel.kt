@@ -32,10 +32,12 @@ class RecipesViewModel(private val repository: RecipesRepository) : ViewModel() 
 
     init {
         viewModelScope.launch {
+            var isFirstEmission = true
             repository.sortOptionStream
                 .distinctUntilChanged()
                 .collect { sortOption ->
-                    refreshRecipes(sortOption)
+                    refreshRecipes(sortOption = sortOption, force = !isFirstEmission)
+                    isFirstEmission = false
                 }
         }
     }

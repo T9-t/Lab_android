@@ -38,8 +38,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
-import com.example.recipes.model.Recipe
 import com.example.recipes.R
+import com.example.recipes.model.Recipe
 
 @Composable
 fun RecipesScreen(
@@ -83,11 +83,12 @@ fun RecipesScreen(
                         RecipeCard(
                             recipe = recipe,
                             onClick = { onRecipeClick(recipe) },
-                            onBookmarkClick = { onBookmarkClick(recipe) }
+                            onBookmarkClick = { onBookmarkClick(recipe) },
+                            modifier = Modifier.animateItem()
                         )
                     }
                     if (!uiState.showOnlySaved) {
-                        item {
+                        item(key = "load_more_footer") {
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -117,11 +118,12 @@ fun RecipesScreen(
 fun RecipeCard(
     recipe: Recipe,
     onClick: () -> Unit,
-    onBookmarkClick: () -> Unit
+    onBookmarkClick: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     Card(
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(14.dp)
     ) {
         Row(

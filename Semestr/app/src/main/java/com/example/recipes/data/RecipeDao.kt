@@ -16,10 +16,10 @@ interface RecipeDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(recipes: List<Recipe>)
 
-    @Query("SELECT * FROM recipes")
+    @Query("SELECT * FROM recipes ORDER BY displayOrder ASC")
     fun getAllCachedRecipes(): Flow<List<Recipe>>
 
-    @Query("SELECT * FROM recipes WHERE isSaved = 1")
+    @Query("SELECT * FROM recipes WHERE isSaved = 1 ORDER BY displayOrder ASC")
     fun getBookmarkedRecipes(): Flow<List<Recipe>>
 
     @Query("SELECT * FROM recipes WHERE id = :id")
